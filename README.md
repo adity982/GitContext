@@ -74,6 +74,42 @@ authentication, the exact pinned Requests revision, the merged-PR cache, and the
 local evidence index before you launch the demo. Add `--json` for automation or
 bug reports; it exits nonzero while a required check is incomplete.
 
+### Linux retrieval-only setup
+
+The retrieval, indexing, evaluation, API, and web paths are exercised on Ubuntu
+in CI. The bundled Qwen/llama.cpp downloader is Windows-only, so omit
+`setup_model` and do not use `--generate` on Linux. These commands should also
+work on macOS, but that path is not currently covered by hosted CI.
+
+```bash
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+git clone https://github.com/psf/requests.git data/requests
+git -C data/requests checkout 3c7baaa05ab4aa49cc819ce3a819d260de19c157
+gh auth status -h github.com || gh auth login -h github.com
+python -m gitcontext.cli fetch-prs --limit 25
+python -m gitcontext.cli index
+python -m gitcontext.cli doctor
+python -m gitcontext.cli ask "Where does Requests strip redirect authorization?"
+python -m uvicorn gitcontext.web:app --host 127.0.0.1 --port 8000
+```
+
+If `doctor` reports an incomplete setup, fix the named check and run it again:
+
+| Failed check | Recovery |
+| --- | --- |
+| `python` | Install Python 3.12 and recreate the virtual environment with that interpreter. |
+| `git` or `github_cli` | Install the missing command and ensure it is on `PATH`. |
+| `github_auth` | Run `gh auth login -h github.com`; GitContext never asks for or stores the token. |
+| `pinned_repository` | Repeat the clone and exact checkout commands above; do not index a moving branch. |
+| `pr_evidence` | Run `python -m gitcontext.cli fetch-prs --limit 25`. |
+| `evidence_index` | Run `python -m gitcontext.cli index` after the repository and PR cache are ready. |
+
+CI runs the JSON doctor in a clean Ubuntu checkout and verifies that missing
+local data is reported without creating files. The complete ready-state path is
+covered separately by deterministic tests.
+
 Open `http://127.0.0.1:8000/`. `/api/ask?q=...` returns the two strongest evidence links without model generation; `/api/search?q=...` returns the wider ranked result set. Add `generate=true` to `/api/ask` or select the experimental checkbox in the web app to opt in to a local-model explanation. The server starts the model lazily on port 18081 and stops it on shutdown. On this laptop's CPU, a generated answer had 49.0-second median latency in the recorded evaluation. If its response breaks the length, paragraph, or citation contract, GitContext withholds the explanation and returns the two highest-ranked source links instead.
 
 ## Evidence contract
