@@ -6,9 +6,7 @@ import json
 import subprocess
 from pathlib import Path
 
-from .answer import LocalGenerator, retrieval_answer, select_answer_evidence
-from .core import Index, collect_files, collect_history, collect_prs
-from .evaluate import evaluate, evaluate_answers
+from .doctor import diagnose, render
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,10 +63,22 @@ def main() -> None:
     answer_bench.add_argument("--questions", type=Path, default=ROOT / "eval" / "questions.json")
     answer_bench.add_argument("--output", type=Path, default=ROOT / "eval" / "answer_report.json")
     answer_bench.add_argument("--limit", type=int)
+    doctor = sub.add_parser("doctor", help="Check the local demo prerequisites and corpus")
+    doctor.add_argument("--json", action="store_true")
     args = parser.parse_args()
     if args.command == "fetch-prs":
         print(f"Cached {fetch_prs(args.repo, DEFAULT_PRS, args.limit)} PRs at {DEFAULT_PRS}")
         return
+    if args.command == "doctor":
+        report = diagnose(ROOT)
+        print(json.dumps(report, indent=2) if args.json else render(report))
+        raise SystemExit(0 if report["ready"] else 1)
+    # Keep the readiness check fast: retrieval dependencies load only for commands
+    # that actually open or build the evidence index.
+    from .answer import LocalGenerator, retrieval_answer, select_answer_evidence
+    from .core import Index, collect_files, collect_history, collect_prs
+    from .evaluate import evaluate, evaluate_answers
+
     index = Index(DEFAULT_INDEX)
     try:
         if args.command == "index":

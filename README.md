@@ -60,6 +60,7 @@ git clone https://github.com/psf/requests.git data/requests
 git -C data/requests checkout 3c7baaa05ab4aa49cc819ce3a819d260de19c157
 .\.venv\Scripts\python.exe -m gitcontext.cli fetch-prs --limit 25
 .\.venv\Scripts\python.exe -m gitcontext.cli index
+.\.venv\Scripts\python.exe -m gitcontext.cli doctor
 .\.venv\Scripts\python.exe -m gitcontext.setup_model
 .\.venv\Scripts\python.exe -m gitcontext.cli ask "Where does Requests strip redirect authorization?"
 .\.venv\Scripts\python.exe -m gitcontext.cli ask --generate "Where does Requests strip redirect authorization?"
@@ -67,6 +68,11 @@ git -C data/requests checkout 3c7baaa05ab4aa49cc819ce3a819d260de19c157
 .\.venv\Scripts\python.exe -m gitcontext.cli eval-answers
 .\.venv\Scripts\python.exe -m uvicorn gitcontext.web:app --host 127.0.0.1 --port 8000
 ```
+
+`doctor` is a read-only readiness check. It verifies Python, Git, GitHub CLI
+authentication, the exact pinned Requests revision, the merged-PR cache, and the
+local evidence index before you launch the demo. Add `--json` for automation or
+bug reports; it exits nonzero while a required check is incomplete.
 
 Open `http://127.0.0.1:8000/`. `/api/ask?q=...` returns the two strongest evidence links without model generation; `/api/search?q=...` returns the wider ranked result set. Add `generate=true` to `/api/ask` or select the experimental checkbox in the web app to opt in to a local-model explanation. The server starts the model lazily on port 18081 and stops it on shutdown. On this laptop's CPU, a generated answer had 49.0-second median latency in the recorded evaluation. If its response breaks the length, paragraph, or citation contract, GitContext withholds the explanation and returns the two highest-ranked source links instead.
 
