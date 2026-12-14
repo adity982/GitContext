@@ -74,6 +74,13 @@ authentication, the exact pinned Requests revision, the merged-PR cache, and the
 local evidence index before you launch the demo. Add `--json` for automation or
 bug reports; it exits nonzero while a required check is incomplete.
 
+![GitContext doctor showing an incomplete fresh checkout, the three recovery commands, and a ready evidence index](docs/assets/gitcontext-doctor-recovery.svg)
+
+The example is intentionally sanitized: it shows no local username, access
+token, or machine-specific path. `doctor` does not create data or repair the
+setup for you; it reports the failed checks so you can run only the recovery
+steps you need, then verify the result.
+
 ### Linux retrieval-only setup
 
 The retrieval, indexing, evaluation, API, and web paths are exercised on Ubuntu

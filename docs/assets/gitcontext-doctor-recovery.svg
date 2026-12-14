@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">GitContext doctor recovery from an incomplete setup to a ready evidence index</title>
+  <desc id="description">Two terminal panels show the read-only doctor identifying three missing local data checks, followed by the three recovery commands and a ready result with 25 cached pull requests and 908 indexed chunks.</desc>
+  <rect width="1200" height="675" fill="#0b1020"/>
+  <text x="72" y="72" fill="#f8fafc" font-family="Inter,Segoe UI,sans-serif" font-size="34" font-weight="700">Know what is missing before you run the demo</text>
+  <text x="72" y="108" fill="#94a3b8" font-family="Inter,Segoe UI,sans-serif" font-size="18">The read-only doctor checks tools, authentication, the pinned corpus, PR evidence, and the local index.</text>
+
+  <g transform="translate(72 145)">
+    <rect width="500" height="426" rx="18" fill="#111827" stroke="#334155" stroke-width="2"/>
+    <circle cx="28" cy="28" r="6" fill="#fb7185"/>
+    <circle cx="48" cy="28" r="6" fill="#fbbf24"/>
+    <circle cx="68" cy="28" r="6" fill="#4ade80"/>
+    <text x="94" y="34" fill="#94a3b8" font-family="Consolas,monospace" font-size="15">fresh checkout</text>
+    <line x1="0" y1="54" x2="500" y2="54" stroke="#334155"/>
+    <text x="24" y="89" fill="#e2e8f0" font-family="Consolas,monospace" font-size="16">$ python -m gitcontext.cli doctor</text>
+    <text x="24" y="127" fill="#86efac" font-family="Consolas,monospace" font-size="16">[PASS] python: Python 3.12</text>
+    <text x="24" y="157" fill="#86efac" font-family="Consolas,monospace" font-size="16">[PASS] git: available</text>
+    <text x="24" y="187" fill="#86efac" font-family="Consolas,monospace" font-size="16">[PASS] github_auth: authenticated</text>
+    <text x="24" y="229" fill="#fda4af" font-family="Consolas,monospace" font-size="16">[FAIL] pinned_repository</text>
+    <text x="24" y="259" fill="#fda4af" font-family="Consolas,monospace" font-size="16">[FAIL] pr_evidence</text>
+    <text x="24" y="289" fill="#fda4af" font-family="Consolas,monospace" font-size="16">[FAIL] evidence_index</text>
+    <rect x="24" y="322" width="452" height="70" rx="10" fill="#1e293b"/>
+    <text x="42" y="351" fill="#cbd5e1" font-family="Inter,Segoe UI,sans-serif" font-size="16">No files created. No token requested.</text>
+    <text x="42" y="377" fill="#94a3b8" font-family="Inter,Segoe UI,sans-serif" font-size="15">Each failure points to a specific recovery step.</text>
+  </g>
+
+  <path d="M594 350h38" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+  <path d="m621 338 13 12-13 12" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(656 145)">
+    <rect width="472" height="426" rx="18" fill="#111827" stroke="#0ea5e9" stroke-width="2"/>
+    <text x="24" y="41" fill="#7dd3fc" font-family="Inter,Segoe UI,sans-serif" font-size="17" font-weight="700">RECOVER, THEN VERIFY</text>
+    <line x1="0" y1="54" x2="472" y2="54" stroke="#334155"/>
+    <text x="24" y="91" fill="#e2e8f0" font-family="Consolas,monospace" font-size="15">1  git clone ... data/requests</text>
+    <text x="24" y="121" fill="#e2e8f0" font-family="Consolas,monospace" font-size="15">   git -C data/requests checkout &lt;pin&gt;</text>
+    <text x="24" y="163" fill="#e2e8f0" font-family="Consolas,monospace" font-size="15">2  python -m gitcontext.cli fetch-prs</text>
+    <text x="24" y="205" fill="#e2e8f0" font-family="Consolas,monospace" font-size="15">3  python -m gitcontext.cli index</text>
+    <line x1="24" y1="229" x2="448" y2="229" stroke="#334155"/>
+    <text x="24" y="267" fill="#e2e8f0" font-family="Consolas,monospace" font-size="16">$ python -m gitcontext.cli doctor</text>
+    <text x="24" y="307" fill="#86efac" font-family="Consolas,monospace" font-size="16">[PASS] pinned_repository</text>
+    <text x="24" y="337" fill="#86efac" font-family="Consolas,monospace" font-size="16">[PASS] pr_evidence: 25 merged PRs</text>
+    <text x="24" y="367" fill="#86efac" font-family="Consolas,monospace" font-size="16">[PASS] evidence_index: 908 chunks</text>
+    <text x="24" y="405" fill="#f8fafc" font-family="Inter,Segoe UI,sans-serif" font-size="17" font-weight="700">Ready for retrieval-only questions.</text>
+  </g>
+
+  <text x="72" y="620" fill="#64748b" font-family="Inter,Segoe UI,sans-serif" font-size="15">Example output is sanitized: no local usernames, token values, or machine-specific paths are shown.</text>
+</svg>
