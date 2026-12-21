@@ -6,6 +6,10 @@ GitContext is a local RAG prototype for answering _why does this code behave thi
 
 Retrieval-only evidence is the default. A local Qwen model is available as an explicit experiment, but GitContext withholds generated prose that breaks its citation and answer-shape contract.
 
+**New here?** Follow the [retrieval-only quickstart](docs/QUICKSTART.md) to get
+from a clean checkout to a cited answer without downloading or starting the
+optional Qwen generation model.
+
 ## See it work
 
 ![GitContext returning a retrieval-only answer with two immutable Requests source citations](docs/assets/gitcontext-evidence-demo.jpg)
@@ -50,6 +54,10 @@ flowchart LR
 This milestone runs entirely on the local machine after downloading the model. It does not support private repositories, permission filtering, automatic updates, incident connectors, or production serving. Generated answers receive only retrieved evidence and their citation numbers are checked, but the small local model can still make unsupported interpretations. Answer correctness has not been independently graded; inspect the linked source before relying on an explanation.
 
 ## Setup (Windows PowerShell)
+
+For the shortest first run, use the [retrieval-only
+quickstart](docs/QUICKSTART.md). The complete setup below also includes the
+optional local-generation and evaluation commands.
 
 Requires Python 3.12, Git, and GitHub CLI authentication for the PR cache. The embedding model downloads on first indexing run. Local answer generation uses the official Qwen3 1.7B Q8 model (about 1.8 GB) and a pinned Windows CPU build of llama.cpp; `setup_model` downloads and verifies both. No API key is needed.
 
