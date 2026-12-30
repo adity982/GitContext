@@ -37,6 +37,24 @@ def test_generated_answer_rejects_broken_shape():
         validate_answer("First paragraph. [1]\n\nSecond paragraph. [1]", SOURCES)
 
 
+@pytest.mark.parametrize("text, reason", [
+    ("", "empty answer"),
+    ("The request redirects automatically.", "no source citation"),
+    ("The request redirects automatically. [2]", "citation to unknown source: 2"),
+    (("word " * 90) + "[1]", "too long: 91 words (limit 90)"),
+    ("First paragraph. [1]\n\nSecond paragraph. [1]", "more than one paragraph"),
+    (("word " * 90) + "[1]\n\nMore. [1]", "too long: 93 words (limit 90); more than one paragraph"),
+])
+def test_rejection_reports_the_rules_that_were_broken(text, reason):
+    with pytest.raises(ValueError) as error:
+        validate_answer(text, SOURCES)
+    assert str(error.value) == reason
+
+
+def test_answer_at_the_word_limit_is_accepted():
+    assert validate_answer(("word " * 89) + "[1]", SOURCES)["mode"] == "generated"
+
+
 def test_retrieval_fallback_names_and_links_ranked_evidence():
     sources = [{**SOURCES[0], "symbol": f"source_{number}"} for number in range(2)]
     answer = retrieval_fallback(sources)
@@ -123,4 +141,4 @@ def test_answer_diagnostics_are_opt_in(monkeypatch):
     diagnostic = asyncio.run(LocalGenerator().answer("question", SOURCES, include_diagnostics=True))
     assert "model_output" not in public
     assert diagnostic["model_output"] == "unsupported"
-    assert diagnostic["fallback_reason"]
+    assert diagnostic["fallback_reason"] == "no source citation"

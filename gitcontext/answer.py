@@ -17,6 +17,7 @@ MODEL_PATH = ROOT / "data" / "models" / "Qwen3-1.7B-Q8_0.gguf"
 SERVER_PATH = ROOT / "data" / "runtime" / "llama" / "llama-server.exe"
 MODEL_URL = "http://127.0.0.1:18081"
 CITATION = re.compile(r"\[(\d+)\]")
+MAX_ANSWER_WORDS = 90
 
 
 def select_answer_evidence(results: list[dict], limit: int = 2) -> list[dict]:
@@ -66,17 +67,30 @@ def evidence_prompt(question: str, results: list[dict]) -> list[dict]:
     ]
 
 
+def answer_problems(cleaned: str, numbers: list[int], source_count: int) -> list[str]:
+    """List every structural rule an answer breaks. This does not check correctness."""
+    if not cleaned:
+        return ["empty answer"]
+    problems = []
+    unknown = [n for n in numbers if n < 1 or n > source_count]
+    words = len(cleaned.split())
+    if not numbers:
+        problems.append("no source citation")
+    if unknown:
+        problems.append(f"citation to unknown source: {', '.join(map(str, unknown))}")
+    if words > MAX_ANSWER_WORDS:
+        problems.append(f"too long: {words} words (limit {MAX_ANSWER_WORDS})")
+    if "\n\n" in cleaned:
+        problems.append("more than one paragraph")
+    return problems
+
+
 def validate_answer(text: str, results: list[dict]) -> dict:
     cleaned = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
     numbers = sorted({int(value) for value in CITATION.findall(cleaned)})
-    if (
-        not cleaned
-        or not numbers
-        or any(n < 1 or n > len(results) for n in numbers)
-        or len(cleaned.split()) > 90
-        or "\n\n" in cleaned
-    ):
-        raise ValueError("The local model did not return an answer with valid source citations.")
+    problems = answer_problems(cleaned, numbers, len(results))
+    if problems:
+        raise ValueError("; ".join(problems))
     return {
         "text": cleaned,
         "citations": [{"number": n, "url": results[n - 1]["url"],
