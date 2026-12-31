@@ -150,3 +150,7 @@ The current ranking is intentionally simple and measurable. To compare component
 ```
 
 Model files, the cloned repository, PR cache, and indices live under ignored `data/`. No API key is required to run the demo.
+
+## License
+
+[MIT](LICENSE)
